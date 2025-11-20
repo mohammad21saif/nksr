@@ -30,7 +30,7 @@ solver:
 
 # -- Training & Supervision parameters --
 
-batch_size: 1
+batch_size: 64
 accumulate_grad_batches: 4
 
 optimizer: "Adam"
@@ -39,7 +39,7 @@ learning_rate:
   decay_mult: 0.7
   decay_step: 50000
   clip: 1.0e-6
-weight_decay: 0.0
+weight_decay: 0.01
 grad_clip: 0.5
 
 adaptive_policy:

@@ -76,7 +76,7 @@ class ShapeNetDataset(RandomSafeDataset):
 
         data = {}
 
-        gt_data = np.load(self.onet_base_paths[category] / model / 'pointcloud.npz')
+        gt_data = np.load(self.onet_base_paths[category] / model / 'points.npz')
         gt_points = gt_data['points'].astype(np.float32)
         gt_normals = gt_data['normals'].astype(np.float32)
 
@@ -115,15 +115,15 @@ class ShapeNetDataset(RandomSafeDataset):
                 data[DS.GT_MESH_SOUP] = np.stack([verts[tris[:, 0]], verts[tris[:, 1]], verts[tris[:, 2]]], axis=1)
 
         # points and occupancy samples used to train O-Net
-        if DS.GT_ONET_SAMPLE in self.spec:
-            if self.use_dummy_iou:
-                sample_points = np.zeros((32, 3), dtype=np.float32)
-                sample_occ = np.zeros((32, ), dtype=bool)
-            else:
-                samples = np.load(self.onet_base_paths[category] / model / "points.npz")
-                sample_points = samples['points'].astype(np.float32)
-                sample_occ = np.unpackbits(samples['occupancies'])[:sample_points.shape[0]]
-            data[DS.GT_ONET_SAMPLE] = [sample_points, sample_occ]
+        # if DS.GT_ONET_SAMPLE in self.spec:
+        #     if self.use_dummy_iou:
+        #         sample_points = np.zeros((32, 3), dtype=np.float32)
+        #         sample_occ = np.zeros((32, ), dtype=bool)
+        #     else:
+        #         samples = np.load(self.onet_base_paths[category] / model / "pointcloud.npz")
+        #         sample_points = samples['points'].astype(np.float32)
+        #         sample_occ = np.unpackbits(samples['occupancies'])[:sample_points.shape[0]]
+        #     data[DS.GT_ONET_SAMPLE] = [sample_points, sample_occ]
 
         # (not needed) 32^3 binary voxel data
         # with open(os.path.join(args.onet_base_path, c, obj_name, "model.binvox"), "rb") as fp:

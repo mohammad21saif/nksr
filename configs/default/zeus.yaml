@@ -1,6 +1,6 @@
 # Specify this if you want to use wandb
 wandb:
-  user: ""
+  user: "mohammad21"
   # Wandb checkpoint base directory
   base: "./wandb/"
   # Optional upload path
